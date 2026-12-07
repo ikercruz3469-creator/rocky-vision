@@ -74,25 +74,39 @@ footer {
 </footer>
 
 <script>
+<main>
+  <div class="tv">
+    <img id="adImage" src="IMG_20261206_205252.jpg" alt="Acertijo">
+  </div>
+  <button onclick="alert('NO SIGNAL...')">ENTER</button>
+</main>
+
+<footer>
+  <p>© ROCKY VISION</p>
+</footer>
+
+<script>
 const anuncios = [
+  "IMG_20261206_205252.jpg",
+  "IMG_20261206_205103.jpg",
+  "IMG_20261206_205000.jpg",
+  "IMG_0ceeccc7-e485-49c8-99c5-6f4538144611.jpg",
+  "IMG_20261206_204405.jpg",
+  "IMG_8858cd64-2377-4bf9-bf8d-d457df0f7bd8.jpg",
+  "IMG_20261206_193656.jpg",
+  "IMG_20261206_180819.jpg",
+  "IMG_20261206_175208.jpg",
   "IMG_20261206_171100.jpg",
   "IMG_20261206_180142.jpg",
-  "IMG_20261206_180819.jpg",
-  "IMG_20261206_181247.jpg",
-  "IMG_20261206_175208.jpg"
+  "IMG_20261206_181247.jpg"
 ];
 
 let actual = 0;
 
 function cambiarAnuncio() {
-  const imagen = document.getElementById("adImage");
-  imagen.src = anuncios[actual];
-
-  let espera = actual === 4 ? 4000 : 5000;
-
+  document.getElementById("adImage").src = anuncios[actual];
   actual = (actual + 1) % anuncios.length;
-
-  setTimeout(cambiarAnuncio, espera);
+  setTimeout(cambiarAnuncio, 5000);
 }
 
 cambiarAnuncio();
